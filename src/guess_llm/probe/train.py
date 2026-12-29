@@ -19,6 +19,8 @@ from guess_llm.probe.models import *
 from guess_llm.datasets.dataloaders import load_datasets
 from guess_llm.utils.utils import set_seed
 
+from guess_llm.paths import DATA_PATH, SAVED_MODELS_PATH
+
 
 logging.basicConfig(
     level=logging.DEBUG, format="%(asctime)s %(name)s %(levelname)s:%(message)s"
@@ -26,9 +28,15 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-DATA_PATH = str(Path(__file__).parent.parent.parent.parent / "data")
+# TODO: change to reading from the thesis data dir that's set in env + then under guess llm
+# DATA_PATH = str(Path(__file__).parent.parent.parent.parent / "data")
+
+
 CONFIG_PATH = str(Path(__file__).parent.parent.parent.parent / "configs")
-SAVE_PATH = str(Path(__file__).parent.parent.parent.parent / "saves")
+
+# TODO: change to save to the scratch folder
+# SAVE_PATH = str(Path(__file__).parent.parent.parent.parent / "saves")
+SAVE_PATH = SAVED_MODELS_PATH
 
 OmegaConf.register_new_resolver("replace", lambda s, a, b: s.replace(a, b))
 

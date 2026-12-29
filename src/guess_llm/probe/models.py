@@ -28,6 +28,7 @@ class LLMPredictor(nn.Module):
         self.agg_type = getattr(config, "agg_type", "concat")
 
         if (
+            # change these two qwen model size
             hasattr(config, "model_name")
             and config.model_name == "Phi-3.5-mini-instruct"
         ):
@@ -42,10 +43,12 @@ class LLMPredictor(nn.Module):
         else:
             self.input_dim = dim_model
 
+        # This extracts the hidden layers to a separate model?
         self.feature_extractor = build_mlp(
             self.input_dim, config.hidden_layers, config.hidden_dim
         )
 
+        # TODO: Take a weighted mean of the activations rather than concatenating
         if self.agg_type == "weighted_mean":
             self.agg_weights = nn.Parameter(torch.ones(config.n_hidden_states))
             self.agg_weights.data /= self.agg_weights.sum()
@@ -59,12 +62,13 @@ class LLMPredictor(nn.Module):
         elif self.agg_type == "weighted_mean":
             x = torch.einsum("ijk,j->ik", x, self.agg_weights)
         # x.shape = [batch_size, 4096]
-        hidden_rep = self.feature_extractor(x)
+        hidden_rep = self.feature_extractor(x) # Take the hidden states with this input?
         return hidden_rep
 
     def forward(self, x):
         raise NotImplementedError("Subclasses should implement this method")
 
+    # Take in a piece of text (train?) and predict the mean from the hidden states with this text?
     def predict_from_raw(self, llm, tokenizer, train, precision, device="cuda:0"):
         input_str = serialize(train, precision=precision)
         hidden_states = get_hidden_states_no_scaling(
@@ -79,6 +83,7 @@ class LLMPredictor(nn.Module):
         )  # shape: [1, n_hidden_states, 4096]
         return self.predict(x)
 
+    # Predict the samples the model predicts with this input string -> try to map the probe to these values
     def predict_from_raw_with_llm(
         self, llm, tokenizer, train, n_samples, precision, temp=0.9, top_p=0.9
     ):
@@ -122,6 +127,7 @@ class LitWrapper(L.core.LightningModule):
         }
 
 
+# This is called magnitude head but it has both the magnitude head and the regression head inside of it
 class MagnitudeHead(nn.Module):
     def __init__(self, input_dim, min_mag, max_mag, use_arctan=False):
         super(MagnitudeHead, self).__init__()
@@ -159,7 +165,7 @@ class MagnitudeHead(nn.Module):
             "pred_class": pred_class,
         }
 
-
+# TODO: Figure out what this class does and if it's used in the paper
 class SeparateMagRegHead(nn.Module):
     def __init__(
         self, input_dim, hidden_layers, hidden_dim, min_mag, max_mag, use_arctan=False
@@ -260,7 +266,8 @@ class ConditionalMagnitudeHead(nn.Module):
             "pred_class": pred_class,
         }
 
-
+# OH: The main class for a probe that does both magnitude and regression prediction from the hidden states
+# Inludes all code for training and evaluating the probe
 class MagnitudeRegressionPredictor(LLMPredictor):
     def __init__(self, config):
         if hasattr(config, "type") and config.type == "separate":
