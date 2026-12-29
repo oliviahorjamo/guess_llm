@@ -3,3 +3,5 @@ saves/*
 outputs/*
 bin/run_models.sh
 **__pycache__**
+*.egg_info/
+*venv-env/*
