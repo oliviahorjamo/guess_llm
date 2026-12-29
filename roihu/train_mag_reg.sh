@@ -5,7 +5,7 @@
 #SBATCH --time=00:15:00
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=72
-#SBATCH --gres=gpu:gh:200:1
+#SBATCH --gres=gpu:gh200:1
 #SBATCH --output=/scratch/project_2021610/oliviahorjamo/logs/%x_%j.out
 
 
