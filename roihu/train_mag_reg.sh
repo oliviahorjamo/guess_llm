@@ -44,5 +44,7 @@ case " $* " in
     *) MODEL_ARGS=(--model "$MODEL_NAME") ;;
 esac
 
-srun python -u guess_llm.probe.train \ --config-name="multi_func_${SCALE}" model=mag_reg "++model.target=${TARGET}" "$@"
+# srun python -u guess_llm.probe.train \ --config-name="multi_func_${SCALE}" model=mag_reg "++model.target=${TARGET}" "$@"
+srun python -m guess_llm.probe.train --config-name=multi_func_1.0 model=mag_reg ++model.target=greedy
+
 echo "Job finished $(date)"
