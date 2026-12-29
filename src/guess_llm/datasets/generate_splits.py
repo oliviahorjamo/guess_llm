@@ -142,7 +142,9 @@ if __name__ == "__main__":
     num_samples = args.num_samples
     dataset_name = args.dataset_name
     ds = load_dataset(dataset_name, args.model_name, num_samples)
-    df = ds.to_pandas()
+    # The split code needs no hidden states; leaving them out keeps the table small
+    # enough for memory (row order, and so the index column, is unchanged)
+    df = ds.remove_columns("hidden_states").to_pandas()
     df = df.reset_index(drop=True)
     df["index"] = df.index
 
