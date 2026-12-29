@@ -17,8 +17,6 @@ set eo pipefail
 
 source /projappl/project_2021610/oliviahorjamo/masters-thesis/roihu/settings.sh
 
-python -m guess_llm.probe.train --config-name=multi_func_<SCALE> model=mag_reg ++model.target=<TARGET>
-
 
 module purge
 module load "$PYTORCH_MODULE"
@@ -44,7 +42,7 @@ case " $* " in
     *) MODEL_ARGS=(--model "$MODEL_NAME") ;;
 esac
 
-# srun python -u guess_llm.probe.train \ --config-name="multi_func_${SCALE}" model=mag_reg "++model.target=${TARGET}" "$@"
-srun python -m guess_llm.probe.train --config-name=multi_func_1.0 model=mag_reg ++model.target=greedy
+srun python -u guess_llm.probe.train \ --config-name="multi_func_${SCALE}" model=mag_reg "++model.target=${TARGET}" "$@"
+# srun python -m guess_llm.probe.train --config-name=multi_func_1.0 model=mag_reg ++model.target=greedy
 
 echo "Job finished $(date)"
