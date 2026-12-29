@@ -1,9 +1,9 @@
 # Combine monash and darts
 from guess_llm.datasets.generate_splits import load_dataset
 from datasets import concatenate_datasets
-from pathlib import Path
 import os
 import argparse
+from guess_llm.paths import DATA_PATH
 
 argparse = argparse.ArgumentParser(description="Combine datasets")
 argparse.add_argument(
@@ -12,8 +12,6 @@ argparse.add_argument(
     type=str,
 )
 args = argparse.parse_args()
-project_root = str(Path(__file__).parent.parent.parent.parent)
-DATA_PATH = os.path.join(project_root, "data")
 
 num_samples = 100
 

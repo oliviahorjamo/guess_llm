@@ -6,9 +6,9 @@ import numpy as np
 import numpy as np
 from collections import defaultdict
 import random
-from pathlib import Path
 import argparse
 import pandas as pd
+from guess_llm.paths import DATA_PATH
 
 argparse = argparse.ArgumentParser(description="Combine datasets")
 argparse.add_argument(
@@ -19,8 +19,6 @@ argparse.add_argument(
 
 args = argparse.parse_args()
 
-project_root = str(Path(__file__).parent.parent.parent.parent)
-DATA_PATH = os.path.join(project_root, "data")
 
 # Step 1: Concatenate dataset and save
 # ====================================

@@ -3,13 +3,11 @@ import os
 import random
 import numpy as np
 from sklearn.model_selection import KFold
-from pathlib import Path
 
 random.seed(42)
 np.random.seed(42)
 
-project_root = str(Path(__file__).parent.parent.parent.parent)
-DATA_PATH = os.path.join(project_root, "data")
+from guess_llm.paths import DATA_PATH
 
 
 def load_dataset(dataset_name, model_name, num_samples):

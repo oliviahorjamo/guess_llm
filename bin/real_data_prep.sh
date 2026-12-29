@@ -3,12 +3,15 @@
 
 model_name="meta-llama/Llama-2-7b-hf"
 
+# The data folder set in src/guess_llm/paths.py (THESIS_DATA_DIR)
+data_dir=$(python -c "from guess_llm.paths import DATA_PATH; print(DATA_PATH)")
+
 # Download monash
 gdown 1sKrpWbD3LvLQ_e5lWgX3wJqT50sTd1aZ
-mkdir -p ./data/raw_monash
-mv monash.tar.gz ./data
-tar -xzf ./data/monash.tar.gz -C ./data/raw_monash
-rm ./data/monash.tar.gz
+mkdir -p "$data_dir/raw_monash"
+mv monash.tar.gz "$data_dir"
+tar -xzf "$data_dir/monash.tar.gz" -C "$data_dir/raw_monash"
+rm "$data_dir/monash.tar.gz"
 
 # Generate the dataset
 python -m guess_llm.datasets.get_llm_data --config-name=darts_dataset ++model_name=$model_name
