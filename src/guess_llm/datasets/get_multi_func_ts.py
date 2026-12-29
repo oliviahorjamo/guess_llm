@@ -3,10 +3,9 @@ import numpy as np
 from guess_llm.llm_utils.llm_no_scaling import serialize
 from tqdm import tqdm
 from datasets import Dataset
-from pathlib import Path
 from omegaconf import OmegaConf
 
-DATA_PATH = str(Path(__file__).parent.parent.parent.parent / "data")
+from guess_llm.paths import DATA_PATH
 
 # All function fit into the range (-1, 1)
 func_dict = {

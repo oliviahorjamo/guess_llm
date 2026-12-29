@@ -19,7 +19,7 @@ from guess_llm.llm_utils.llm_no_scaling import (
 from transformers.utils.logging import disable_progress_bar
 
 
-DATA_PATH = str(Path(__file__).parent.parent.parent.parent / "data")
+from guess_llm.paths import DATA_PATH
 CONFIG_PATH = str(Path(__file__).parent.parent.parent.parent / "configs/datagen")
 
 logging.basicConfig(

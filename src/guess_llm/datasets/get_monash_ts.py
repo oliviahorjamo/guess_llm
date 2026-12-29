@@ -3,13 +3,12 @@ import numpy as np
 from guess_llm.llm_utils.llm_no_scaling import serialize
 from tqdm import tqdm
 from datasets import Dataset
-from pathlib import Path
 from omegaconf import OmegaConf
 import darts.datasets
 import os
 import pickle
 
-DATA_PATH = str(Path(__file__).parent.parent.parent.parent / "data")
+from guess_llm.paths import DATA_PATH
 
 
 def get_datasets():

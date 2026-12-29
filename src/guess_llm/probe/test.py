@@ -8,15 +8,12 @@ from torch.utils.data import DataLoader
 from tqdm import tqdm
 from omegaconf import OmegaConf
 from argparse import ArgumentParser
-from pathlib import Path
 
 from guess_llm.probe.models import *
 from guess_llm.datasets.dataloaders import load_datasets
 from guess_llm.utils.utils import batch_to_device
 
-ROOT = str(Path(__file__).parent.parent.parent.parent)
-# ROOT = "/mnt/pdata/knk25/guess_llm"
-DATA_PATH = os.path.join(ROOT, "data")
+from guess_llm.paths import DATA_PATH, SAVED_MODELS_PATH
 
 
 def load_data(config, splits=["test"]):
@@ -81,7 +78,7 @@ def _load_data(
 
 
 def load_model(save_dir, config):
-    checkpoint_save_path = os.path.join(ROOT, "saves", save_dir, "best_model.ckpt")
+    checkpoint_save_path = os.path.join(SAVED_MODELS_PATH, save_dir, "best_model.ckpt")
     if config.model.model_type == "mag_reg":
         model = LitMagnitudeRegressionPredictor.load_from_checkpoint(
             checkpoint_save_path, map_location=torch.device("cuda:0")
@@ -97,7 +94,7 @@ def load_model(save_dir, config):
 
 
 def load_config(save_dir):
-    config_path = os.path.join(ROOT, "saves", save_dir, "config.yaml")
+    config_path = os.path.join(SAVED_MODELS_PATH, save_dir, "config.yaml")
     config = OmegaConf.load(config_path)
     config = OmegaConf.create(config)
     return config
@@ -341,4 +338,4 @@ if __name__ == "__main__":
             )
         else:
             save_name = f"{split}_results.csv"
-        results_df.to_csv(os.path.join(ROOT, "saves", save_dir, save_name), index=False)
+        results_df.to_csv(os.path.join(SAVED_MODELS_PATH, save_dir, save_name), index=False)
