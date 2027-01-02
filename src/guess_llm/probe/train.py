@@ -112,10 +112,10 @@ def train(config: DictConfig):
     logging.info(f"Validation dataset length: {len(val_dataset)}")
     logging.info(f"Dimensions of the input data: {train_dataset[0]['x'].shape}")
 
-    train_y_min = train_dataset.ds["y_pred"].min().item()
-    train_y_greedy_min = train_dataset.ds["y_greedy"].min().item()
 
     if config.model.log_scaling and config.model.standard_scaling:
+        train_y_min = train_dataset.ds["y_pred"].min().item()
+        train_y_greedy_min = train_dataset.ds["y_greedy"].min().item()
         train_y_mean = (
             torch.log(train_dataset.ds["y_pred"] - train_y_min + 1e-3).mean().item()
         )
