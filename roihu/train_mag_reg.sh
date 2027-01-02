@@ -1,8 +1,8 @@
 #!/bin/bash
 #SBATCH --job-name=train_mag_reg
 #SBATCH --account=project_2021610
-#SBATCH --partition=gputest
-#SBATCH --time=00:15:00
+#SBATCH --partition=gpumedium
+#SBATCH --time=01:00:00
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=72
 #SBATCH --gres=gpu:gh200:1
