@@ -275,11 +275,13 @@ def train(config: DictConfig):
         # ======== PHASE 2 ===============
         if config.model.model_type == "mag_reg":
             model = LitMagnitudeRegressionPredictor.load_from_checkpoint(
-                best_phase1_path
+                best_phase1_path,
+                weights_only=False
             )
         elif config.model.model_type == "quantile_mag_reg":
             model = LitQuantileConditionalPredictor.load_from_checkpoint(
-                best_phase1_path
+                best_phase1_path,
+                weights_only=False
             )
 
         # Setting up the training

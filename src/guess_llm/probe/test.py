@@ -81,11 +81,11 @@ def load_model(save_dir, config):
     checkpoint_save_path = os.path.join(SAVED_MODELS_PATH, save_dir, "best_model.ckpt")
     if config.model.model_type == "mag_reg":
         model = LitMagnitudeRegressionPredictor.load_from_checkpoint(
-            checkpoint_save_path, map_location=torch.device("cuda:0")
+            checkpoint_save_path, map_location=torch.device("cuda:0"), weights_only=False
         ).model
     elif config.model.model_type == "quantile_mag_reg":
         model = LitQuantileConditionalPredictor.load_from_checkpoint(
-            checkpoint_save_path
+            checkpoint_save_path, weights_only=False
         ).model
     else:
         raise ValueError(f"Unknown model type: {config.model.model_type}")
